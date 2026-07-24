@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>WatchTogether</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===================== TOASTS ===================== -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <section id="page-home" class="page page-home active">
+    <div class="home-content">
+      <div class="brand-row">
+        <span class="brand-logo">🎬</span>
+        <span class="brand-name">WatchTogether</span>
+      </div>
+
+      <div class="home-hero">
+        <h1 class="home-title">
+          Watch together.<br />
+          <span class="accent-text">Stay connected.</span>
+        </h1>
+        <p class="home-subtitle">
+          Watch movies, videos, and special moments together from anywhere.
+        </p>
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-go-create" class="btn btn-primary btn-lg">
+          <span class="btn-icon">+</span> Create Room
+        </button>
+        <button id="btn-go-join" class="btn btn-secondary btn-lg">
+          <span class="btn-icon">👥</span> Join Room
+        </button>
+      </div>
+    </div>
+    <div class="home-dots">• • •</div>
+  </section>
+
+  <!-- ===================== CREATE ROOM PAGE ===================== -->
+  <section id="page-create" class="page page-create">
+    <header class="page-header">
+      <button class="icon-btn" id="btn-back-from-create" aria-label="Back">←</button>
+      <h2>Create a Room</h2>
+      <span class="header-spacer"></span>
+    </header>
+
+    <div class="page-body">
+      <div class="form-icon-circle">🎬</div>
+
+      <form id="form-create-room" novalidate>
+        <label class="field-label" for="input-create-room-name">Room Name</label>
+        <div class="field-input">
+          <span class="field-icon">📺</span>
+          <input id="input-create-room-name" type="text" placeholder="Enter room name" maxlength="60" autocomplete="off" />
+        </div>
+        <p class="field-error" id="error-create-room-name"></p>
+
+        <label class="field-label" for="input-create-your-name">Your Name</label>
+        <div class="field-input">
+          <span class="field-icon">👤</span>
+          <input id="input-create-your-name" type="text" placeholder="Enter your name" maxlength="40" autocomplete="off" />
+        </div>
+        <p class="field-error" id="error-create-your-name"></p>
+
+        <button type="submit" id="btn-submit-create" class="btn btn-primary btn-lg btn-block">
+          <span class="btn-spinner" hidden></span>
+          <span class="btn-label">Create Room</span>
+        </button>
+
+        <p class="form-error" id="error-create-room-general"></p>
+      </form>
+
+      <div class="info-note">
+        🔒 This room will be private. Only people with the room code will be able to join your watch party.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOIN ROOM PAGE ===================== -->
+  <section id="page-join" class="page page-join">
+    <header class="page-header">
+      <button class="icon-btn" id="btn-back-from-join" aria-label="Back">←</button>
+      <h2>Join a Room</h2>
+      <span class="header-spacer"></span>
+    </header>
+
+    <div class="page-body">
+      <div class="form-icon-circle">👥</div>
+      <p class="form-icon-caption">Enter the code to join your friends</p>
+
+      <form id="form-join-room" novalidate>
+        <label class="field-label" for="input-join-room-code">Room Code</label>
+        <div class="field-input">
+          <input id="input-join-room-code" type="text" placeholder="e.g. ABC123" maxlength="10" autocomplete="off" style="text-transform:uppercase" />
+        </div>
+        <p class="field-error" id="error-join-room-code"></p>
+
+        <label class="field-label" for="input-join-your-name">Your Name</label>
+        <div class="field-input">
+          <span class="field-icon">👤</span>
+          <input id="input-join-your-name" type="text" placeholder="Enter your name" maxlength="40" autocomplete="off" />
+        </div>
+        <p class="field-error" id="error-join-your-name"></p>
+
+        <button type="submit" id="btn-submit-join" class="btn btn-primary btn-lg btn-block">
+          <span class="btn-spinner" hidden></span>
+          <span class="btn-label">Join Room</span>
+        </button>
+
+        <p class="form-error" id="error-join-room-general"></p>
+      </form>
+
+      <div class="info-note">
+        ℹ️ Rooms are private. You need an invite code from the host to enter.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WATCH ROOM PAGE ===================== -->
+  <section id="page-watch" class="page page-watch">
+    <header class="watch-header">
+      <div class="watch-header-left">
+        <span class="brand-logo small">🎬</span>
+        <span class="brand-name small">WatchTogether</span>
+      </div>
+      <button class="icon-btn" id="btn-open-settings" aria-label="Settings">⚙️</button>
+    </header>
+
+    <div class="watch-meta-row">
+      <div class="room-code-chip">
+        <span>Room: <strong id="display-room-code">------</strong></span>
+        <button class="icon-btn tiny" id="btn-copy-room-code" aria-label="Copy room code">📋</button>
+      </div>
+      <div class="watching-count">
+        👤 <span id="display-participant-count">0</span> watching
+      </div>
+    </div>
+
+    <div class="watch-main">
+      <div class="screen-share-area" id="screen-share-area">
+        <div class="screen-share-empty" id="screen-share-empty">
+          <div class="screen-share-icon">🎞️</div>
+          <p class="screen-share-title">Nothing is being shared</p>
+          <p class="screen-share-subtitle">Share your screen so everyone can watch together.</p>
+          <button class="btn btn-primary" id="btn-share-screen">
+            <span class="btn-icon">⛶</span> Share Screen
+          </button>
+        </div>
+        <video id="video-remote-screen" class="screen-share-video" autoplay playsinline hidden></video>
+        <video id="video-local-screen-preview" class="screen-share-video" autoplay playsinline muted hidden></video>
+        <button class="btn btn-secondary btn-stop-share" id="btn-stop-share-screen" hidden>Stop Sharing</button>
+      </div>
+
+      <div class="participants-section">
+        <h3>Participants</h3>
+        <div class="participants-scroll" id="participants-scroll">
+          <!-- participant tiles injected by app.js -->
+          <button class="participant-tile invite-tile" id="tile-invite">
+            <span class="invite-plus">+</span>
+            <span class="tile-name">Invite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="watch-toolbar">
+      <button class="toolbar-btn" id="btn-toggle-mic" aria-pressed="false">
+        <span class="toolbar-icon" id="icon-mic">🎙️</span>
+        <span class="toolbar-label">Mic</span>
+      </button>
+      <button class="toolbar-btn" id="btn-toggle-camera" aria-pressed="false">
+        <span class="toolbar-icon" id="icon-camera">📷</span>
+        <span class="toolbar-label">Camera</span>
+      </button>
+      <button class="toolbar-btn" id="btn-toggle-share">
+        <span class="toolbar-icon">⛶</span>
+        <span class="toolbar-label">Share</span>
+      </button>
+      <button class="toolbar-btn" id="btn-toggle-chat">
+        <span class="toolbar-icon">💬</span>
+        <span class="toolbar-label">Chat</span>
+        <span class="chat-badge" id="chat-badge" hidden>0</span>
+      </button>
+      <button class="toolbar-btn leave-btn" id="btn-open-leave-confirm">
+        <span class="toolbar-icon">🚪</span>
+        <span class="toolbar-label">Leave</span>
+      </button>
+    </footer>
+
+    <!-- ============ CHAT OVERLAY (bottom sheet) ============ -->
+    <div class="overlay-backdrop" id="chat-backdrop" hidden></div>
+    <div class="bottom-sheet" id="chat-sheet" hidden>
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Chat</h3>
+        <button class="icon-btn" id="btn-close-chat" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <p class="field-error" id="error-chat"></p>
+      <form id="form-send-chat" class="chat-input-row">
+        <input id="input-chat-message" type="text" placeholder="Type a message…" maxlength="1000" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-round" aria-label="Send">➤</button>
+      </form>
+    </div>
+
+    <!-- ============ INVITE OVERLAY ============ -->
+    <div class="overlay-backdrop" id="invite-backdrop" hidden></div>
+    <div class="modal-sheet" id="invite-modal" hidden>
+      <div class="sheet-header">
+        <h3>Invite friends</h3>
+        <button class="icon-btn" id="btn-close-invite" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-text">Share this code, or send the link directly.</p>
+      <div class="invite-code-box" id="invite-code-box">------</div>
+      <button class="btn btn-secondary btn-block" id="btn-copy-invite-code">📋 Copy Room Code</button>
+      <button class="btn btn-secondary btn-block" id="btn-copy-invite-link">🔗 Copy Invite Link</button>
+      <button class="btn btn-primary btn-block" id="btn-native-share" hidden>📤 Share…</button>
+    </div>
+
+    <!-- ============ SETTINGS OVERLAY ============ -->
+    <div class="overlay-backdrop" id="settings-backdrop" hidden></div>
+    <div class="modal-sheet" id="settings-modal" hidden>
+      <div class="sheet-header">
+        <h3>Settings</h3>
+        <button class="icon-btn" id="btn-close-settings" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-text">Signed in as <strong id="settings-display-name">—</strong></p>
+      <p class="modal-text-muted">Room: <span id="settings-room-name">—</span> (<span id="settings-room-code">—</span>)</p>
+      <button class="btn btn-secondary btn-block" id="btn-settings-invite">Invite friends</button>
+      <button class="btn btn-danger btn-block" id="btn-settings-leave">Leave room</button>
+    </div>
+
+    <!-- ============ LEAVE CONFIRM OVERLAY ============ -->
+    <div class="overlay-backdrop" id="leave-backdrop" hidden></div>
+    <div class="modal-sheet modal-center" id="leave-modal" hidden>
+      <h3>Leave this room?</h3>
+      <p class="modal-text">Your camera, mic, and screen share will stop, and you'll be removed from the participant list.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-block" id="btn-cancel-leave">Cancel</button>
+        <button class="btn btn-danger btn-block" id="btn-confirm-leave">Leave Room</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
